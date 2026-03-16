@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LetterForge AI — The Autonomous Newsletter Engine</title>
+  <meta name="description" content="LetterForge AI is a fully autonomous newsletter creation platform powered by multi-agent AI orchestration." />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/reset.css" />
+  <link rel="stylesheet" href="src/styles/layout.css" />
+  <link rel="stylesheet" href="src/styles/sidebar.css" />
+  <link rel="stylesheet" href="src/styles/topbar.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/dashboard.css" />
+  <link rel="stylesheet" href="src/styles/studio.css" />
+  <link rel="stylesheet" href="src/styles/trends.css" />
+  <link rel="stylesheet" href="src/styles/agents.css" />
+  <link rel="stylesheet" href="src/styles/automation.css" />
+  <link rel="stylesheet" href="src/styles/analytics.css" />
+  <link rel="stylesheet" href="src/styles/subscribers.css" />
+  <link rel="stylesheet" href="src/styles/settings.css" />
+  <link rel="stylesheet" href="src/styles/animations.css" />
+  <link rel="stylesheet" href="src/styles/modal.css" />
+</head>
+<body>
+  <div id="noise-overlay" aria-hidden="true"></div>
+  <div id="app" class="app-shell">
+
+    <!-- ═══════════════════════════════ SIDEBAR ══════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logomark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7"  width="24" height="3.5" rx="1.75" fill="currentColor"/>
+            <rect x="3" y="14" width="17" height="3.5" rx="1.75" fill="currentColor"/>
+            <rect x="3" y="21" width="21" height="3.5" rx="1.75" fill="currentColor"/>
+            <rect x="3" y="28" width="13" height="3.5" rx="1.75" fill="currentColor"/>
+            <circle cx="31" cy="29" r="8" fill="var(--accent)"/>
+            <path d="M27.5 29l2.5 2.5 4.5-4.5" stroke="#0c0c0e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <span class="brand-name">LetterForge</span>
+          <span class="brand-pill">AI v2</span>
+        </div>
+      </div>
+
+      <div class="agent-health-bar">
+        <div class="health-indicator">
+          <span class="pulse-dot"></span>
+          <span class="health-label">9 Agents Active</span>
+        </div>
+        <span class="health-status">NOMINAL</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">WORKSPACE</p>
+        <a class="nav-link active" data-page="dashboard" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="10.5" y="2" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="10.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="10.5" y="10.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="studio" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><path d="M3 16l4.5-4.5 3 3 5-6.5 3 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>AI Studio</span>
+          <span class="nav-chip new">NEW</span>
+        </a>
+        <a class="nav-link" data-page="trends" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><polyline points="2,15 6,9 9,12 13,5 18,9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,5 18,5 18,9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Trend Intel</span>
+          <span class="live-beacon"></span>
+        </a>
+        <a class="nav-link" data-page="agents" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="3.5" cy="5" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="5" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="3.5" cy="15" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="15" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 6.2L8 8M14.8 6.2L12 8M5.2 13.8L8 12M14.8 13.8L12 12" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span>Agent Network</span>
+        </a>
+        <p class="nav-section-label">CONTENT</p>
+        <a class="nav-link" data-page="automation" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M14.25 11.5v6M11.5 14.25h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Automation</span>
+        </a>
+        <a class="nav-link" data-page="analytics" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="10" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="6" width="4" height="12" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="2" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-link" data-page="subscribers" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M2 18c0-3.3 2.7-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 18c0-2.2 1.6-4 3.5-4s3.5 1.8 3.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Subscribers</span>
+        </a>
+        <p class="nav-section-label">SYSTEM</p>
+        <a class="nav-link" data-page="settings" href="#">
+          <svg class="nav-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.6 4.6l1.8 1.8M13.6 13.6l1.8 1.8M4.6 15.4l1.8-1.8M13.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="quota-block">
+          <div class="quota-row-label">
+            <span>Monthly Issues</span>
+            <span class="quota-count">18 / 30</span>
+          </div>
+          <div class="quota-track"><div class="quota-bar" style="width:60%"></div></div>
+        </div>
+        <div class="user-profile">
+          <div class="user-avatar">NK</div>
+          <div class="user-meta">
+            <span class="user-name">Newsletter Pro</span>
+            <span class="user-tier">Pro Plan</span>
+          </div>
+          <button class="user-options-btn" aria-label="User options">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3.5" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12.5" r="1.3" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ════════════════════════════ MAIN PANEL ═════════════════════════ -->
+    <div class="main-panel">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger" id="menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="breadcrumb" aria-label="Page breadcrumb">
+            <span class="bc-root">LetterForge</span>
+            <svg viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="bc-page" id="bc-current">Dashboard</span>
+          </nav>
+        </div>
+        <div class="topbar-center">
+          <div class="trend-ticker" aria-label="Live trend feed">
+            <span class="ticker-badge">LIVE</span>
+            <div class="ticker-mask">
+              <div class="ticker-inner" id="ticker-inner">
+                <span>GPT-5 launch signals — trending ↑482%&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>OpenAI DevDay coverage — 12k mentions/hr&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>Llama 4 benchmarks drop — AI community explodes&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>Claude 4 Opus tops MMLU leaderboard&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>Gemini 2.5 Ultra multimodal — 8.9k shares today&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>AI newsletters readership ↑230% YoY&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>Agentic workflows adoption at 67% of devs&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+                <span>Mistral Large 3 drops — open-source momentum surges&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-action-btn" id="quick-generate-btn">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v4M8 10v4M2 8h4M10 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Quick Generate
+          </button>
+          <button class="icon-btn notif-btn" id="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2a5.5 5.5 0 0 1 5.5 5.5c0 3.2 1.5 4.2 2 5.5H2.5c.5-1.3 2-2.3 2-5.5A5.5 5.5 0 0 1 10 2z" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 18a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="notif-pip"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGE HOST -->
+      <div class="page-host" id="page-host">
+
+        <!-- ████████████████████████  DASHBOARD  ████████████████████████ -->
+        <section class="page active" id="pg-dashboard">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Command Center</h1>
+              <p class="pg-subtitle">Your autonomous editorial engine — 9 agents deployed &amp; running</p>
+            </div>
+            <div class="pg-header-actions">
+              <div class="live-chip"><span class="live-dot"></span> Live</div>
+              <button class="btn-primary" data-nav="studio">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                New Newsletter
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-card" style="--i:0">
+              <div class="kpi-icon ico--emerald"><svg viewBox="0 0 20 20" fill="none"><path d="M2 14l4-5.5 3 3 4.5-6.5 4.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="kpi-content"><span class="kpi-value" data-target="84.2" data-suffix="%">0%</span><span class="kpi-label">Avg Open Rate</span></div>
+              <div class="kpi-trend up">↑ 6.4%</div>
+            </div>
+            <div class="kpi-card" style="--i:1">
+              <div class="kpi-icon ico--amber"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 17h13M7 17V9M10.5 17V5M14 17V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-content"><span class="kpi-value" data-target="12840">0</span><span class="kpi-label">Total Subscribers</span></div>
+              <div class="kpi-trend up">↑ 312 this week</div>
+            </div>
+            <div class="kpi-card" style="--i:2">
+              <div class="kpi-icon ico--sky"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 8h16" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="13" r="1.2" fill="currentColor"/><circle cx="10" cy="13" r="1.2" fill="currentColor"/></svg></div>
+              <div class="kpi-content"><span class="kpi-value" data-target="18">0</span><span class="kpi-label">Issues Published</span></div>
+              <div class="kpi-trend neutral">this month</div>
+            </div>
+            <div class="kpi-card" style="--i:3">
+              <div class="kpi-icon ico--violet"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2l2.5 5 5.5.8-4 3.9.94 5.5L10 14.5l-4.94 2.7.94-5.5-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+              <div class="kpi-content"><span class="kpi-value" data-target="9.1">0</span><span class="kpi-label">Engagement Score</span></div>
+              <div class="kpi-trend up">↑ 0.8 pts</div>
+            </div>
+          </div>
+
+          <div class="dash-mid-row">
+            <div class="card agent-status-card">
+              <div class="card-head"><h3 class="card-title">Agent Network</h3><span class="status-chip green">All Systems Go</span></div>
+              <div class="agent-status-grid" id="agent-grid"></div>
+            </div>
+            <div class="card issues-card">
+              <div class="card-head"><h3 class="card-title">Recent Issues</h3><a class="card-link" data-nav="studio" href="#">View all →</a></div>
+              <div class="issue-list" id="recent-issue-list"></div>
+            </div>
+          </div>
+
+          <div class="dash-bot-row">
+            <div class="card trend-snap-card">
+              <div class="card-head"><h3 class="card-title">Trending Now</h3><span class="status-chip amber">Live</span></div>
+              <div class="trend-snap-list" id="trend-snap-list"></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head"><h3 class="card-title">Open Rate — 30 Days</h3></div>
+              <div class="chart-host"><svg class="sparkline-svg" id="sparkline-svg" viewBox="0 0 400 100" preserveAspectRatio="none"></svg></div>
+            </div>
+            <div class="card schedule-card">
+              <div class="card-head"><h3 class="card-title">Upcoming Sends</h3><a class="card-link" data-nav="automation" href="#">Manage →</a></div>
+              <div class="schedule-list" id="schedule-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  AI STUDIO  ████████████████████████ -->
+        <section class="page" id="pg-studio">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">AI Studio</h1>
+              <p class="pg-subtitle">Configure your brief — let the agent network do the rest</p>
+            </div>
+            <div class="pg-header-actions">
+              <button class="btn-outline" id="save-draft-btn">Save Draft</button>
+              <button class="btn-primary" id="studio-run-btn">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 5.5l5 2.5-5 2.5V5.5z" fill="currentColor"/></svg>
+                Run Pipeline
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <div class="studio-config-panel">
+              <div class="config-block">
+                <label class="config-label" for="topic-input">Newsletter Topic</label>
+                <div class="config-input-row">
+                  <input id="topic-input" class="config-input" type="text" placeholder="e.g. The rise of AI agents in 2026..." />
+                  <button class="spark-btn" id="suggest-btn" title="AI Suggest Topics">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 4.2L14 7l-4.2 1.8L8 13l-1.8-4.2L2 7l4.2-1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="config-block">
+                <label class="config-label">Target Audience</label>
+                <div class="audience-chips" id="audience-chips">
+                  <button class="aud-chip active" data-val="developers">Developers</button>
+                  <button class="aud-chip" data-val="founders">Founders</button>
+                  <button class="aud-chip" data-val="marketers">Marketers</button>
+                  <button class="aud-chip" data-val="investors">Investors</button>
+                  <button class="aud-chip" data-val="general">General</button>
+                </div>
+              </div>
+
+              <div class="config-block">
+                <label class="config-label" for="tone-select">Writing Tone</label>
+                <select class="config-select" id="tone-select">
+                  <option value="authoritative">Authoritative &amp; Expert</option>
+                  <option value="conversational">Conversational &amp; Friendly</option>
+                  <option value="technical">Technical &amp; Deep-Dive</option>
+                  <option value="opinionated">Opinionated &amp; Bold</option>
+                  <option value="curated">Curated &amp; Concise</option>
+                </select>
+              </div>
+
+              <div class="config-block">
+                <label class="config-label">Sections to Include</label>
+                <div class="section-toggles">
+                  <label class="toggle-row"><input type="checkbox" checked /><span>Hook / Opening</span></label>
+                  <label class="toggle-row"><input type="checkbox" checked /><span>Main Analysis</span></label>
+                  <label class="toggle-row"><input type="checkbox" checked /><span>Key Insights (Bullets)</span></label>
+                  <label class="toggle-row"><input type="checkbox" /><span>Tool Spotlights</span></label>
+                  <label class="toggle-row"><input type="checkbox" checked /><span>Expert Commentary</span></label>
+                  <label class="toggle-row"><input type="checkbox" checked /><span>Call to Action</span></label>
+                  <label class="toggle-row"><input type="checkbox" /><span>Social Snippets</span></label>
+                </div>
+              </div>
+
+              <div class="config-block">
+                <label class="config-label">Distribution Channels</label>
+                <div class="channel-grid">
+                  <label class="channel-card active"><input type="checkbox" checked hidden/><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.6"/></svg><span>Email</span></label>
+                  <label class="channel-card"><input type="checkbox" hidden/><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 10.5h6M7 7.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Blog</span></label>
+                  <label class="channel-card"><input type="checkbox" hidden/><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M6 14V8l4-2.5 4 2.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>LinkedIn</span></label>
+                  <label class="channel-card"><input type="checkbox" hidden/><svg viewBox="0 0 20 20" fill="none"><path d="M17 4.5s-1.2.6-2 .7A3 3 0 0 0 9 8.2c0 .4 0 .7.1 1C6.2 9 3.7 7.5 2 5.3c-.4.6-.6 1.2-.6 1.9a3 3 0 0 0 1.3 2.5c-.5 0-1-.1-1.4-.4v.1a3 3 0 0 0 2.4 2.9c-.4.1-.8.2-1.3.1a3 3 0 0 0 2.8 2.1A6 6 0 0 1 1 15.6a8.5 8.5 0 0 0 4.6 1.4c5.5 0 8.5-4.6 8.5-8.5v-.4A6.2 6.2 0 0 0 17 6.5a6 6 0 0 1-1.7.5 3 3 0 0 0 1.7-1.5z" stroke="currentColor" stroke-width="1.5"/></svg><span>Twitter/X</span></label>
+                  <label class="channel-card"><input type="checkbox" hidden/><svg viewBox="0 0 20 20" fill="none"><path d="M2 10L10 2l8 8-8 8-8-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Telegram</span></label>
+                  <label class="channel-card"><input type="checkbox" hidden/><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>RSS Feed</span></label>
+                </div>
+              </div>
+
+              <div class="config-block">
+                <label class="config-label" for="schedule-select">Schedule</label>
+                <select class="config-select" id="schedule-select">
+                  <option>Send immediately after generation</option>
+                  <option>Schedule for specific time</option>
+                  <option>AI-optimized send time</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studio-right-panel">
+              <div class="card pipeline-card" id="pipeline-card">
+                <div class="card-head">
+                  <h3 class="card-title">Generation Pipeline</h3>
+                  <span class="status-chip" id="pipeline-chip">Idle</span>
+                </div>
+                <div class="pipeline-steps" id="pipeline-steps">
+                  <div class="pipe-step" data-step="0"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><polyline points="2,12 5,7 8,9.5 11,4 14,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="step-meta"><span class="step-name">Trend Detection</span><span class="step-agent">Trend Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="1"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 4l2 1.5M12 2l-1.5 2M14 12l-2-1.5M4 14l1.5-2" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="step-meta"><span class="step-name">Topic Selection</span><span class="step-agent">Editorial Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="2"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 15c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="step-meta"><span class="step-name">Web Research</span><span class="step-agent">Research Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="3"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><path d="M3 12h10M3 8h7M3 4h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="step-meta"><span class="step-name">Content Writing</span><span class="step-agent">Writer Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="4"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 14.5h6M8 11.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="step-meta"><span class="step-name">Media Generation</span><span class="step-agent">Media Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="5"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="step-meta"><span class="step-name">Layout &amp; Design</span><span class="step-agent">Layout Agent</span></div><div class="step-status idle">—</div></div>
+                  <div class="pipe-step" data-step="6"><div class="step-icon-wrap"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="step-meta"><span class="step-name">Delivery</span><span class="step-agent">Delivery Agent</span></div><div class="step-status idle">—</div></div>
+                </div>
+                <div class="pipeline-log" id="pipeline-log">
+                  <p class="log-line muted">Pipeline idle — press <strong>Run Pipeline</strong> to begin generation.</p>
+                </div>
+              </div>
+
+              <div class="card preview-card" id="preview-card">
+                <div class="card-head">
+                  <h3 class="card-title">Newsletter Preview</h3>
+                  <div class="preview-tabs">
+                    <button class="prev-tab active" data-view="email">Email</button>
+                    <button class="prev-tab" data-view="web">Web</button>
+                    <button class="prev-tab" data-view="mobile">Mobile</button>
+                  </div>
+                </div>
+                <div class="preview-frame" id="preview-frame">
+                  <div class="preview-empty">
+                    <svg viewBox="0 0 64 64" fill="none"><rect x="6" y="10" width="52" height="44" rx="4" stroke="currentColor" stroke-width="2" opacity=".2"/><path d="M16 22h32M16 30h22M16 38h26M16 46h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".2"/></svg>
+                    <p>Your generated newsletter will appear here</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  TREND INTEL  ███████████████████████ -->
+        <section class="page" id="pg-trends">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Trend Intelligence</h1>
+              <p class="pg-subtitle">Real-time signals from 40+ sources — scored by velocity, relevance &amp; freshness</p>
+            </div>
+            <div class="pg-header-actions">
+              <div class="live-chip"><span class="live-dot"></span> Scanning</div>
+              <button class="btn-outline" id="refresh-trends-btn">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 1 1 1.7 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 12V8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-pill active" data-filter="all">All Sources</button>
+            <button class="filter-pill" data-filter="reddit">Reddit</button>
+            <button class="filter-pill" data-filter="hackernews">HackerNews</button>
+            <button class="filter-pill" data-filter="arxiv">ArXiv</button>
+            <button class="filter-pill" data-filter="techcrunch">TechCrunch</button>
+            <button class="filter-pill" data-filter="github">GitHub</button>
+            <button class="filter-pill" data-filter="twitter">Twitter/X</button>
+            <button class="filter-pill" data-filter="medium">Medium</button>
+          </div>
+
+          <div class="trends-layout">
+            <div class="trends-main-col">
+              <div class="trends-grid" id="trends-grid"></div>
+            </div>
+            <div class="trends-side-col">
+              <div class="card score-card">
+                <div class="card-head"><h3 class="card-title">Scoring Model</h3></div>
+                <div class="score-formula">
+                  <p class="formula-eq">Score = <span class="f-pop">Pop</span> × <span class="f-grow">Growth</span> × <span class="f-eng">Engage</span> × <span class="f-fresh">Fresh</span></p>
+                </div>
+                <div class="top-categories" id="top-categories"></div>
+              </div>
+              <div class="card source-health-card">
+                <div class="card-head"><h3 class="card-title">Source Health</h3></div>
+                <div class="source-health-list" id="source-health-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  AGENT NETWORK  █████████████████████ -->
+        <section class="page" id="pg-agents">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Agent Network</h1>
+              <p class="pg-subtitle">Live orchestration view — monitor, pause, or reconfigure your AI editorial team</p>
+            </div>
+            <div class="pg-header-actions">
+              <button class="btn-outline" id="restart-all-btn">Restart All</button>
+              <button class="btn-primary" id="deploy-btn">Deploy Config</button>
+            </div>
+          </div>
+          <div class="agents-layout">
+            <div class="card agent-map-card">
+              <div class="card-head"><h3 class="card-title">Orchestration Map</h3><span class="status-chip green">Healthy</span></div>
+              <div class="agent-map-wrap">
+                <svg class="agent-map-svg" id="agent-map-svg" viewBox="0 0 700 400"></svg>
+              </div>
+            </div>
+            <div class="agent-side-col">
+              <div class="card agent-registry-card">
+                <div class="card-head"><h3 class="card-title">Agent Registry</h3></div>
+                <div class="agent-registry" id="agent-registry"></div>
+              </div>
+              <div class="card agent-log-card">
+                <div class="card-head"><h3 class="card-title">Activity Log</h3><button class="card-link-btn" id="clear-log-btn">Clear</button></div>
+                <div class="activity-log" id="activity-log"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  AUTOMATION  ████████████████████████ -->
+        <section class="page" id="pg-automation">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Automation</h1>
+              <p class="pg-subtitle">Define autonomous workflows — the engine runs itself while you sleep</p>
+            </div>
+            <div class="pg-header-actions">
+              <button class="btn-primary" id="new-workflow-btn">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                New Workflow
+              </button>
+            </div>
+          </div>
+          <div class="automation-layout">
+            <div class="workflow-list-col">
+              <div class="workflow-list" id="workflow-list"></div>
+            </div>
+            <div class="workflow-detail-col">
+              <div class="card workflow-editor-card">
+                <div class="card-head">
+                  <h3 class="card-title" id="wf-editor-title">Select a workflow</h3>
+                  <div class="wf-actions hidden" id="wf-actions">
+                    <button class="btn-outline btn-sm" id="wf-toggle-btn">Pause</button>
+                    <button class="btn-primary btn-sm" id="wf-run-now-btn">Run Now</button>
+                  </div>
+                </div>
+                <div class="workflow-dsl-host" id="workflow-dsl-host">
+                  <div class="dsl-empty">
+                    <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2" opacity=".2"/><path d="M16 18h16M16 24h10M16 30h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".2"/></svg>
+                    <p>Select a workflow to view its configuration</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card run-history-card">
+                <div class="card-head"><h3 class="card-title">Run History</h3></div>
+                <div class="run-history-list" id="run-history-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  ANALYTICS  █████████████████████████ -->
+        <section class="page" id="pg-analytics">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Analytics</h1>
+              <p class="pg-subtitle">Deep performance intelligence — powered by Analytics &amp; Optimization Agents</p>
+            </div>
+            <div class="pg-header-actions">
+              <div class="range-picker">
+                <button class="range-btn active" data-range="30d">30D</button>
+                <button class="range-btn" data-range="90d">90D</button>
+                <button class="range-btn" data-range="1y">1Y</button>
+              </div>
+              <button class="btn-outline">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="analytics-kpi-strip">
+            <div class="a-kpi"><span class="a-val">84.2%</span><span class="a-lbl">Open Rate</span><span class="a-delta up">↑6.4%</span></div>
+            <div class="a-kpi"><span class="a-val">31.7%</span><span class="a-lbl">Click Rate</span><span class="a-delta up">↑2.1%</span></div>
+            <div class="a-kpi"><span class="a-val">4m 32s</span><span class="a-lbl">Avg Read Time</span><span class="a-delta up">↑18s</span></div>
+            <div class="a-kpi"><span class="a-val">1.2%</span><span class="a-lbl">Unsubscribe</span><span class="a-delta down">↑0.1%</span></div>
+            <div class="a-kpi"><span class="a-val">67%</span><span class="a-lbl">Scroll Depth</span><span class="a-delta up">↑5%</span></div>
+            <div class="a-kpi"><span class="a-val">9.1</span><span class="a-lbl">Engage Score</span><span class="a-delta up">↑0.8</span></div>
+            <div class="a-kpi"><span class="a-val">$2.84</span><span class="a-lbl">Revenue / Sub</span><span class="a-delta up">↑$0.22</span></div>
+          </div>
+
+          <!-- ROW 1 — Area Chart (full width) -->
+          <div class="analytics-grid">
+            <div class="card an-area-card">
+              <div class="card-head">
+                <h3 class="card-title">Open Rate — 30 Day Trend</h3>
+                <div class="chart-legend-row" id="area-legend"></div>
+              </div>
+              <div class="an-chart-host" id="area-chart-host"></div>
+            </div>
+          </div>
+
+          <!-- ROW 2 — Bar + Donut + Funnel -->
+          <div class="analytics-grid analytics-3col">
+            <div class="card an-bar-card">
+              <div class="card-head"><h3 class="card-title">Issues Performance</h3><span class="status-chip amber">18 Issues</span></div>
+              <div class="an-chart-host short" id="bar-chart-host"></div>
+            </div>
+            <div class="card device-card">
+              <div class="card-head"><h3 class="card-title">Device Breakdown</h3></div>
+              <div class="donut-wrap-d3" id="donut-chart-host"></div>
+              <div class="device-legend" id="device-legend"></div>
+            </div>
+            <div class="card funnel-card">
+              <div class="card-head"><h3 class="card-title">Conversion Funnel</h3></div>
+              <div class="an-chart-host short" id="funnel-chart-host"></div>
+            </div>
+          </div>
+
+          <!-- ROW 3 — Radar + Growth Forecast -->
+          <div class="analytics-grid analytics-2col-alt">
+            <div class="card radar-card">
+              <div class="card-head"><h3 class="card-title">Engagement Radar</h3><span class="status-chip green">Live</span></div>
+              <div class="an-chart-host radar-host" id="radar-chart-host"></div>
+            </div>
+            <div class="card forecast-card">
+              <div class="card-head"><h3 class="card-title">Growth Forecast</h3><span class="status-chip" style="background:rgba(139,92,246,0.15);color:#a78bfa">AI Model</span></div>
+              <div class="an-chart-host short" id="forecast-chart-host"></div>
+            </div>
+          </div>
+
+          <!-- ROW 4 — A/B Tests + Top Topics + Geo + Streak -->
+          <div class="analytics-grid analytics-4col">
+            <div class="card ab-card">
+              <div class="card-head"><h3 class="card-title">A/B Tests</h3><span class="status-chip amber">3 Active</span></div>
+              <div class="ab-list" id="ab-list"></div>
+            </div>
+            <div class="card top-topics-card">
+              <div class="card-head"><h3 class="card-title">Top Topics</h3></div>
+              <div class="top-topics-list" id="top-topics-list"></div>
+            </div>
+            <div class="card geo-card">
+              <div class="card-head"><h3 class="card-title">Geo Distribution</h3></div>
+              <div class="geo-list" id="geo-list"></div>
+            </div>
+            <div class="card streak-card">
+              <div class="card-head"><h3 class="card-title">Send Streak</h3></div>
+              <div class="streak-host" id="streak-host"></div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ████████████████████████  SUBSCRIBERS  ███████████████████████ -->
+        <section class="page" id="pg-subscribers">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Subscribers</h1>
+              <p class="pg-subtitle">12,840 subscribers — segmented, analyzed, and growing</p>
+            </div>
+            <div class="pg-header-actions">
+              <button class="btn-outline">Import CSV</button>
+              <button class="btn-primary">+ Add Subscriber</button>
+            </div>
+          </div>
+          <div class="sub-stats-row">
+            <div class="card sub-stat"><span class="ss-num">12,840</span><span class="ss-lbl">Total</span></div>
+            <div class="card sub-stat"><span class="ss-num">11,204</span><span class="ss-lbl">Active</span></div>
+            <div class="card sub-stat"><span class="ss-num">+312</span><span class="ss-lbl">New (7d)</span></div>
+            <div class="card sub-stat"><span class="ss-num">142</span><span class="ss-lbl">Unsubscribed</span></div>
+          </div>
+          <div class="card sub-table-card">
+            <div class="card-head">
+              <h3 class="card-title">Subscriber List</h3>
+              <input class="search-input" type="text" placeholder="Search subscribers..." id="sub-search" />
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Segment</th><th>Open Rate</th><th>Joined</th><th>Status</th></tr></thead>
+                <tbody id="sub-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ████████████████████████  SETTINGS  ██████████████████████████ -->
+        <section class="page" id="pg-settings">
+          <div class="pg-header">
+            <div class="pg-header-text">
+              <h1 class="pg-title">Settings</h1>
+              <p class="pg-subtitle">Configure your engine, integrations, and AI preferences</p>
+            </div>
+            <div class="pg-header-actions">
+              <button class="btn-primary" id="save-settings-btn">Save Changes</button>
+            </div>
+          </div>
+          <div class="settings-layout">
+            <nav class="settings-tabs-nav">
+              <button class="s-tab active" data-tab="general">General</button>
+              <button class="s-tab" data-tab="ai">AI Config</button>
+              <button class="s-tab" data-tab="integrations">Integrations</button>
+              <button class="s-tab" data-tab="notifications">Notifications</button>
+              <button class="s-tab" data-tab="billing">Billing</button>
+            </nav>
+            <div class="settings-body">
+              <div class="s-panel active" data-panel="general">
+                <div class="s-section">
+                  <h4 class="s-section-title">Newsletter Identity</h4>
+                  <div class="s-row"><label>Newsletter Name</label><input class="s-input" type="text" value="The AI Weekly Dispatch" /></div>
+                  <div class="s-row"><label>Sender Name</label><input class="s-input" type="text" value="LetterForge Team" /></div>
+                  <div class="s-row"><label>Reply-to Email</label><input class="s-input" type="email" value="hello@letterforge.ai" /></div>
+                  <div class="s-row"><label>Default Language</label><select class="s-input"><option>English (US)</option><option>English (UK)</option><option>Spanish</option><option>French</option><option>German</option></select></div>
+                </div>
+                <div class="s-section">
+                  <h4 class="s-section-title">Brand Colors</h4>
+                  <div class="s-row"><label>Accent Color</label><div class="color-row-wrap"><input type="color" class="color-picker" value="#f5a623" /><span class="color-hex-label">#f5a623</span></div></div>
+                  <div class="s-row"><label>Logo URL</label><input class="s-input" type="url" placeholder="https://..." /></div>
+                </div>
+              </div>
+              <div class="s-panel" data-panel="ai">
+                <div class="s-section">
+                  <h4 class="s-section-title">AI Engine</h4>
+                  <div class="s-row"><label>Primary Model</label><select class="s-input"><option>Claude Sonnet (Recommended)</option><option>Claude Opus (Most Powerful)</option><option>Claude Haiku (Fast)</option></select></div>
+                  <div class="s-row"><label>Research Depth</label><select class="s-input"><option>Standard (5 sources)</option><option>Deep (15 sources)</option><option>Exhaustive (30+ sources)</option></select></div>
+                  <div class="s-row align-center"><label>Autonomous Mode</label><div class="toggle-sw on" id="auto-mode-tog"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>A/B Testing</label><div class="toggle-sw on" id="ab-tog"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>Smart Scheduling</label><div class="toggle-sw on" id="smart-sched-tog"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>Media Generation</label><div class="toggle-sw" id="media-tog"><span class="tog-knob"></span></div></div>
+                </div>
+                <div class="s-section">
+                  <h4 class="s-section-title">Media Generation Engine</h4>
+                  <div class="s-row"><label>Image Engine</label><select class="s-input"><option>Stable Diffusion XL</option><option>RunwayML</option><option>AnimateDiff</option><option>DALL·E 3</option></select></div>
+                  <div class="s-row"><label>Style Preset</label><select class="s-input"><option>Editorial / Magazine</option><option>Tech / Minimal</option><option>Abstract / Conceptual</option><option>Photorealistic</option></select></div>
+                </div>
+              </div>
+              <div class="s-panel" data-panel="integrations">
+                <div class="s-section">
+                  <h4 class="s-section-title">Integrations</h4>
+                  <div class="integration-list" id="integration-list"></div>
+                </div>
+              </div>
+              <div class="s-panel" data-panel="notifications">
+                <div class="s-section">
+                  <h4 class="s-section-title">Notification Preferences</h4>
+                  <div class="s-row align-center"><label>Pipeline completion</label><div class="toggle-sw on"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>Subscriber milestones</label><div class="toggle-sw on"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>A/B test winner declared</label><div class="toggle-sw on"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>Trend spike alerts</label><div class="toggle-sw"><span class="tog-knob"></span></div></div>
+                  <div class="s-row align-center"><label>Weekly digest report</label><div class="toggle-sw on"><span class="tog-knob"></span></div></div>
+                </div>
+              </div>
+              <div class="s-panel" data-panel="billing">
+                <div class="s-section">
+                  <h4 class="s-section-title">Current Plan</h4>
+                  <div class="billing-plan-block">
+                    <span class="plan-badge-tag">PRO</span>
+                    <div class="plan-detail">
+                      <span class="plan-price-display">$49<small>/mo</small></span>
+                      <span class="plan-desc-text">30 issues/mo · 25k subscribers · All agents · Priority support</span>
+                    </div>
+                    <button class="btn-outline">Upgrade to Enterprise</button>
+                  </div>
+                </div>
+                <div class="s-section">
+                  <h4 class="s-section-title">Usage This Month</h4>
+                  <div class="usage-row-item"><span>Issues Generated</span><div class="usage-bar-track"><div class="usage-bar-fill" style="width:60%"></div></div><span>18 / 30</span></div>
+                  <div class="usage-row-item"><span>Subscribers</span><div class="usage-bar-track"><div class="usage-bar-fill" style="width:51%"></div></div><span>12.8k / 25k</span></div>
+                  <div class="usage-row-item"><span>Media Assets</span><div class="usage-bar-track"><div class="usage-bar-fill" style="width:34%"></div></div><span>34 / 100</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /page-host -->
+    </div><!-- /main-panel -->
+  </div><!-- /app -->
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="src/data/mock-data.js"></script>
+  <script src="src/scripts/utils.js"></script>
+  <script src="src/scripts/charts.js"></script>
+  <script src="src/scripts/agents-map.js"></script>
+  <script src="src/scripts/pipeline.js"></script>
+  <script src="src/scripts/pages.js"></script>
+  <script src="src/scripts/app.js"></script>
+</body>
+</html>

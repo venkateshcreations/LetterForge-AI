@@ -1,0 +1,62 @@
+/* ══════════════════════════════════════
+   Trends — filter pills, trend cards grid
+   ══════════════════════════════════════ */
+
+/* filter-bar and filter-pill are defined in components.css */
+
+.trends-layout { display: grid; grid-template-columns: 1fr 280px; gap: var(--space-lg); }
+
+/* ── Trend cards grid ── */
+.trends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
+
+.trend-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+.trend-card:hover {
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.trend-source {
+  font-family: var(--font-mono);
+  font-size: 0.68rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+.trend-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem; font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1.3;
+}
+.trend-meta {
+  font-size: 0.78rem; color: var(--text-muted);
+  font-family: var(--font-display);
+  display: flex; align-items: center; gap: var(--space-sm);
+}
+.trend-score-badge {
+  display: inline-block; padding: 1px 7px;
+  background: var(--accent-glow); color: var(--accent-text);
+  border-radius: var(--radius-full); font-size: 0.68rem; font-weight: 700;
+}
+
+/* ── Source health sidebar ── */
+.source-health-list { display: flex; flex-direction: column; }
+.source-health-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.8rem;
+}
+.source-health-item:last-child { border-bottom: none; }
+.source-health-name { color: var(--text-secondary); }
+.source-health-latency { color: var(--emerald); font-family: var(--font-mono); font-size: 0.72rem; }
+
+@media (max-width: 900px) { .trends-layout { grid-template-columns: 1fr; } }
